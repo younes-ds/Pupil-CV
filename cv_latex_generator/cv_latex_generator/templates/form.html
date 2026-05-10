@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Student CV Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 16px; line-height: 1.45; }
+    h1 { color: #1F4E79; }
+    fieldset { border: 1px solid #ddd; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+    legend { font-weight: bold; color: #1F4E79; padding: 0 8px; }
+    label { display: block; font-weight: bold; margin-top: 12px; }
+    input, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #bbb; border-radius: 8px; box-sizing: border-box; }
+    textarea { min-height: 70px; }
+    .hint { color: #666; font-size: 0.9em; }
+    button { background: #1F4E79; color: white; border: none; padding: 14px 20px; border-radius: 9px; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #163a59; }
+  </style>
+</head>
+<body>
+  <h1>Student CV Generator</h1>
+  <p>Fill the form. A LaTeX-based PDF CV will be generated directly.</p>
+
+  <form method="post" action="/generate">
+    <fieldset>
+      <legend>Personal Information</legend>
+      <label>Full name</label>
+      <input name="full_name" required placeholder="e.g. Mohamed Ali">
+
+      <label>Headline</label>
+      <input name="headline" value="Student / Aspiring Data Scientist">
+
+      <label>City, Country</label>
+      <input name="city_country" placeholder="e.g. Munich, Germany">
+
+      <label>Phone</label>
+      <input name="phone" placeholder="+49 ...">
+
+      <label>Email</label>
+      <input name="email" type="email" required placeholder="email@example.com">
+
+      <label>LinkedIn or portfolio URL (optional)</label>
+      <input name="linkedin" placeholder="linkedin.com/in/name">
+    </fieldset>
+
+    <fieldset>
+      <legend>Profile</legend>
+      <label>Profile text</label>
+      <textarea name="profile">Motivated and disciplined student with strong interest in mathematics, data science, and technology. Quick learner with structured thinking and problem-solving skills.</textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Education</legend>
+      <label>School / University name</label>
+      <input name="education_title" required placeholder="School / University Name">
+
+      <label>Dates</label>
+      <input name="education_dates" placeholder="2021 -- Present">
+
+      <label>Degree / Program</label>
+      <input name="education_place" placeholder="High School / Bachelor / Program">
+
+      <label>Education bullet points (one per line)</label>
+      <textarea name="education_bullets">Focus: Mathematics, Computer Science, Statistics
+Expected graduation: 2026</textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Experience (optional)</legend>
+      <label>Experience title</label>
+      <input name="experience_title" placeholder="Internship / Project">
+
+      <label>Dates</label>
+      <input name="experience_dates" placeholder="2025">
+
+      <label>Company / School</label>
+      <input name="experience_place" placeholder="Company / School">
+
+      <label>Experience bullet points (one per line)</label>
+      <textarea name="experience_bullets">Worked in a team and completed assigned tasks
+Gained practical experience in structured problem solving</textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Projects (optional)</legend>
+      <label>Project title</label>
+      <input name="project_title" placeholder="Personal / School Project">
+
+      <label>Dates</label>
+      <input name="project_dates" placeholder="2025">
+
+      <label>Short description</label>
+      <input name="project_place" placeholder="Short description">
+
+      <label>Project bullet points (one per line)</label>
+      <textarea name="project_bullets">Built a small project using Python, web tools, or data analysis
+Applied logical thinking and independent learning</textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Skills</legend>
+      <label>Programming</label>
+      <input name="programming" value="Python (basic), HTML/CSS">
+
+      <label>Tools</label>
+      <input name="tools" value="Excel, PowerPoint, Git (basic)">
+
+      <label>Languages</label>
+      <input name="languages" value="Arabic (native), English (fluent), German (good)">
+
+      <label>Soft skills</label>
+      <input name="soft_skills" value="Organized, disciplined, team-oriented">
+    </fieldset>
+
+    <fieldset>
+      <legend>Certificates & Interests</legend>
+      <label>Certificates (one per line, optional)</label>
+      <textarea name="certificates">Course / Certificate -- Platform, Year</textarea>
+
+      <label>Interests (optional)</label>
+      <input name="interests" value="Data science, programming, fitness, self-development">
+    </fieldset>
+
+    <button type="submit">Generate PDF CV</button>
+  </form>
+</body>
+</html>

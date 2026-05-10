@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{parskip}
+
+\definecolor{main}{HTML}{1F4E79}
+\pagestyle{empty}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=0.2em}
+
+\titleformat{\section}
+  {\large\bfseries\color{main}}
+  {}
+  {0em}
+  {}
+  [\titlerule]
+
+\newcommand{\cventry}[4]{
+\textbf{#1} \hfill \textbf{#2}\\
+\textit{#3}\\
+#4
+\vspace{0.4em}
+}
+
+\begin{document}
+
+% ===== HEADER =====
+{\Huge \textbf{((( full_name )))} }\\
+\textcolor{main}{((( headline )))}\\
+
+((( city_country ))) \quad | \quad ((( phone ))) \quad | \quad
+\href{mailto:((( email )))}{((( email )))}
+((* if linkedin *)) \quad | \quad \href{((( linkedin )))}{LinkedIn}((* endif *))
+
+\vspace{0.8em}
+
+% ===== PROFILE =====
+\section*{Profile}
+((( profile )))
+
+% ===== EDUCATION =====
+\section*{Education}
+
+\cventry
+{((( education_title )))}
+{((( education_dates )))}
+{((( education_place )))}
+{
+\begin{itemize}
+((* for bullet in education_bullets *))
+    \item ((( bullet )))
+((* endfor *))
+\end{itemize}
+}
+
+((* if experience_title *))
+% ===== EXPERIENCE =====
+\section*{Experience}
+
+\cventry
+{((( experience_title )))}
+{((( experience_dates )))}
+{((( experience_place )))}
+{
+\begin{itemize}
+((* for bullet in experience_bullets *))
+    \item ((( bullet )))
+((* endfor *))
+\end{itemize}
+}
+((* endif *))
+
+((* if project_title *))
+% ===== PROJECTS =====
+\section*{Projects}
+
+\cventry
+{((( project_title )))}
+{((( project_dates )))}
+{((( project_place )))}
+{
+\begin{itemize}
+((* for bullet in project_bullets *))
+    \item ((( bullet )))
+((* endfor *))
+\end{itemize}
+}
+((* endif *))
+
+% ===== SKILLS =====
+\section*{Skills}
+
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\textbf{Programming} & ((( programming ))) \\
+\textbf{Tools} & ((( tools ))) \\
+\textbf{Languages} & ((( languages ))) \\
+\textbf{Soft Skills} & ((( soft_skills ))) \\
+\end{tabularx}
+
+((* if certificates *))
+% ===== CERTIFICATES =====
+\section*{Certificates}
+
+\begin{itemize}
+((* for cert in certificates *))
+    \item ((( cert )))
+((* endfor *))
+\end{itemize}
+((* endif *))
+
+((* if interests *))
+% ===== INTERESTS =====
+\section*{Interests}
+
+((( interests )))
+((* endif *))
+
+\end{document}
